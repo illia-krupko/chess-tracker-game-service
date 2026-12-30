@@ -52,7 +52,10 @@ public class MoveEntity {
     private String fen;
 
     @Column(nullable = false)
-    private String notation;
+    private String san;
+
+    @Column(nullable = false)
+    private String uci;
 
     @Column(name = "is_deleted", nullable = false)
     private boolean isDeleted;

@@ -77,11 +77,16 @@ public class GameService {
                 .orElseThrow(() ->
                         new EntityNotFoundException("Cannot find the game to analyze"));
 
+        GameResponseDto gameDto = gameMapper.toDto(game);
+
         AnalyzeGameCommand command = new AnalyzeGameCommand(
                 UUID.randomUUID(),
-                gameId,
                 userId,
-                game.getPgn(),
+                gameId,
+                gameDto.pgn(),
+                gameDto.userColor(),
+                gameDto.result(),
+                gameDto.moves(),
                 Instant.now()
         );
 

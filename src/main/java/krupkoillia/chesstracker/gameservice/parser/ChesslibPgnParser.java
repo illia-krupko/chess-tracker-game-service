@@ -138,9 +138,10 @@ public class ChesslibPgnParser implements PgnParser {
 
         for (int i = 1; i < moves.size(); i++) {
             String fen = moves.getFen(i, false);
-            String notation = moves.get(i - 1).getSan();
+            String san = moves.get(i - 1).getSan();
+            String uci = moves.get(i - 1).toString();
 
-            parsedMoves.add(new ParsedMove(fen, notation));
+            parsedMoves.add(new ParsedMove(fen, san, uci));
         }
 
         return parsedMoves;

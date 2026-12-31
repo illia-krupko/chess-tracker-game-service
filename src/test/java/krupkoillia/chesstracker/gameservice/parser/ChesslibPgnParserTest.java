@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import krupkoillia.chesstracker.gameservice.dto.ParsedGame;
+import krupkoillia.chesstracker.gameservice.dto.ParsedMove;
 import krupkoillia.chesstracker.gameservice.exception.InvalidPgnException;
 import krupkoillia.chesstracker.gameservice.model.enums.Result;
 import org.junit.jupiter.api.DisplayName;
@@ -50,6 +51,16 @@ public class ChesslibPgnParserTest {
                 .isEqualTo(3407);
 
         assertThat(actual.result()).isEqualTo(Result.DRAW);
+
+        assertThat(actual.moves().isEmpty()).isFalse();
+
+        ParsedMove firstMove = actual.moves().getFirst();
+
+        assertThat(firstMove.fen().isBlank()).isFalse();
+
+        assertThat(firstMove.san()).isEqualTo("e4");
+
+        assertThat(firstMove.uci()).isEqualTo("e2e4");
 
     }
 

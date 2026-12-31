@@ -7,5 +7,6 @@ public record MoveResponseDto(
         Integer moveNumber,
         Color color,
         String fen,
-        String notation
+        String san,
+        String uci
 ) {}

@@ -42,7 +42,13 @@ databaseChangeLog:
                     nullable: false
 
               - column:
-                  name: notation
+                  name: san
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: uci
                   type: VARCHAR(255)
                   constraints:
                     nullable: false
@@ -72,4 +78,4 @@ databaseChangeLog:
             sql: ALTER TABLE moves ADD CONSTRAINT chk_fen_length CHECK (LENGTH(fen) >= 24 AND LENGTH(FEN) <= 100);
 
         - sql:
-            sql: ALTER TABLE moves ADD CONSTRAINT chk_notation_length CHECK (LENGTH(notation) >= 2 AND LENGTH(notation) <= 7);
+            sql: ALTER TABLE moves ADD CONSTRAINT chk_notation_length CHECK (LENGTH(san) >= 2 AND LENGTH(san) <= 7);

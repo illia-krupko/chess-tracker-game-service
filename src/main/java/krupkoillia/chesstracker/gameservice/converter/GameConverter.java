@@ -22,9 +22,8 @@ public class GameConverter {
                 .setBlackName(parsedGame.blackName())
                 .setWhiteElo(parsedGame.whiteElo())
                 .setBlackElo(parsedGame.blackElo())
-                .setResult(parsedGame.result());
-
-        gameEntity.setMoves(mapMovesToModel(parsedGame.moves(), gameEntity));
+                .setResult(parsedGame.result())
+                .setMoves(mapMovesToModel(parsedGame.moves(), gameEntity));
 
         return gameEntity;
     }
@@ -44,7 +43,8 @@ public class GameConverter {
                     .setMoveNumber(moveNumber)
                     .setColor(moveColor)
                     .setFen(move.fen())
-                    .setNotation(move.notation());
+                    .setSan(move.san())
+                    .setUci(move.uci());
 
             moveEntities.add(moveEntity);
             plyIndex++;

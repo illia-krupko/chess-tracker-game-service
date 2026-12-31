@@ -8,7 +8,7 @@ import krupkoillia.chesstracker.gameservice.model.enums.Color;
 import krupkoillia.chesstracker.gameservice.model.enums.Result;
 
 public record AnalyzeGameCommand(
-        UUID commandId,
+        UUID analysisId,
         Long userId,
         Long gameId,
         String pgn,

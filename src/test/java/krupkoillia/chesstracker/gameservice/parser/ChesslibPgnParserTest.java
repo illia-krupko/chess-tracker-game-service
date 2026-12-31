@@ -10,8 +10,6 @@ import krupkoillia.chesstracker.gameservice.model.enums.Result;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-
 public class ChesslibPgnParserTest {
 
     private final PgnParser pgnParser = new ChesslibPgnParser();

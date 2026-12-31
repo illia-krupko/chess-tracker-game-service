@@ -14,6 +14,10 @@ public class KafkaGameAnalysisPublisher implements GameAnalysisPublisher {
 
     @Override
     public void publish(AnalyzeGameCommand command) {
-        kafkaTemplate.send(KafkaTopics.GAME_ANALYSIS_COMMANDS, command);
+        kafkaTemplate.send(
+                KafkaTopics.GAME_ANALYSIS_COMMANDS,
+                command.analysisId().toString(),
+                command
+        );
     }
 }
